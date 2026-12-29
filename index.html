@@ -7,336 +7,195 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Foundation:wght@700&family=Kablammo&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/477be79e6e.js" crossorigin="anonymous"></script>
-
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS Variables & Theming --- */
         :root {
-            /* Dark Mode (Default) */
-            --bg-body: #0f172a;
-            --bg-card: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #d06320;
-            --accent-hover: #ea580c;
-            --input-bg: rgba(255, 255, 255, 0.1);
-            --input-border: rgba(255, 255, 255, 0.2);
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-            --overlay-bg: rgba(0, 0, 0, 0.6);
+            color-scheme: dark;
+            --page: #141512;
+            --panel: #20221d;
+            --ink: #f3f2e9;
+            --muted: #babdb0;
+            --line: #3b3f33;
+            --accent: #dded9a;
+            --on-accent: #202613;
         }
 
-        /* Light Mode Overrides */
-        body.light-mode {
-            --bg-body: #f1f5f9;
-            --bg-card: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --accent: #ea580c;
-            --accent-hover: #c2410c;
-            --input-bg: #ffffff;
-            --input-border: #cbd5e1;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            --overlay-bg: rgba(255, 255, 255, 0.8);
-        }
-
-        /* --- Global Reset --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-        }
-
+        * { box-sizing: border-box; }
         body {
-            width: 100%;
+            margin: 0;
             min-height: 100vh;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            font-family: 'Outfit', sans-serif; /* Clean font for body */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            background: var(--page);
+            color: var(--ink);
+            font: 400 1rem "DM Sans", system-ui, sans-serif;
         }
 
-        /* --- Header & Title --- */
+        body.light-mode {
+            color-scheme: light;
+            --page: #f7f6ee;
+            --panel: #fffef8;
+            --ink: #24271e;
+            --muted: #585f50;
+            --line: #d6d9ca;
+            --accent: #35491f;
+            --on-accent: #fffef8;
+        }
+
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        header, .controls-container, #imageGallery {
+            width: min(1180px, calc(100% - 48px));
+            margin-inline: auto;
+        }
         header {
-            width: 100%;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 20px 5%;
-            margin-bottom: 20px;
+            gap: 16px;
+            padding-block: clamp(24px, 5vw, 58px) 20px;
+            border-bottom: 1px solid var(--line);
         }
-
-        h1 {
-            font-family: 'Edu NSW ACT Foundation', cursive;
-            font-size: 3.5rem;
-            color: var(--text-main);
-            text-shadow: 2px 2px 0px var(--accent);
-            text-align: center;
-            flex-grow: 1;
-            letter-spacing: 1px;
+        h1, h2 { margin: 0; font-weight: 400; }
+        h1 { font: 400 clamp(3rem, 8vw, 7rem)/.92 "Instrument Serif", Georgia, serif; }
+        .theme-toggle, .orien-btn, #loadMoreBtn {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--ink);
         }
-
-        /* --- Theme Toggle --- */
-        .theme-toggle {
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            color: var(--text-main);
-            padding: 10px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1.2rem;
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .theme-toggle:hover {
-            background-color: var(--accent);
-            border-color: var(--accent);
-            color: white;
-        }
-
-        /* --- Controls Section --- */
+        .theme-toggle { width: 44px; height: 44px; border-radius: 50%; font-size: 1.35rem; flex: none; }
         .controls-container {
-            width: 90%;
-            max-width: 800px;
             display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-bottom: 40px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-block: 20px 28px;
         }
-
-        /* Search Bar */
         .search-box {
             display: flex;
-            width: 100%;
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 50px;
+            flex: 1 1 340px;
+            min-width: 0;
+            gap: 8px;
             padding: 5px;
-            box-shadow: var(--shadow);
-        }
-
-        #query {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            padding: 15px 25px;
-            font-family: 'Edu NSW ACT Foundation', cursive;
-            font-size: 1.5rem;
-            color: var(--text-main);
-        }
-        #query::placeholder {
-            color: var(--text-muted);
-            opacity: 0.7;
-        }
-
-        #searchBtn {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 0 30px;
-            border-radius: 50px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.3s;
-        }
-        #searchBtn:hover {
-            background: var(--accent-hover);
-        }
-        #searchBtn:active {
-            transform: scale(0.95);
-        }
-
-        /* Orientation Filters */
-        .orientation-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .orien-btn {
-            background: var(--input-bg);
-            border: 2px solid var(--input-border);
-            color: var(--text-muted);
+            border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 10px 20px;
-            cursor: pointer;
+            background: var(--panel);
+        }
+        #query { flex: 1; min-width: 0; background: transparent; color: var(--ink); border: 0; padding: 10px; }
+        #query::placeholder { color: var(--muted); }
+        #searchBtn {
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--on-accent);
+            padding: 10px 18px;
+            font-weight: 700;
+        }
+        .orientation-wrapper { display: flex; gap: 8px; flex-wrap: wrap; }
+        .orien-btn {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 5px;
-            min-width: 90px;
-            transition: all 0.2s ease;
+            gap: 8px;
+            min-height: 42px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: .875rem;
         }
+        .orien-btn.active { border-color: var(--accent); color: var(--accent); }
+        .shape-preview { border: 1px solid currentColor; border-radius: 2px; }
+        .shape-port { width: 9px; height: 13px; }
+        .shape-land { width: 13px; height: 9px; }
+        .shape-squ { width: 11px; height: 11px; }
 
-        .orien-btn i {
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-        .orien-btn span {
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        /* Aspect Ratio Visuals for buttons */
-        .shape-preview {
-            border: 2px solid currentColor;
-            margin-bottom: 5px;
-        }
-        .shape-port { width: 15px; height: 20px; }
-        .shape-land { width: 20px; height: 15px; }
-        .shape-squ { width: 18px; height: 18px; }
-
-        .orien-btn.active {
-            border-color: var(--accent);
-            background-color: rgba(208, 99, 32, 0.1);
-            color: var(--accent);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(208, 99, 32, 0.2);
-        }
-
-        /* --- Gallery Grid --- */
-        #imageGallery {
-            width: 90%;
-            max-width: 1400px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .image-card {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            aspect-ratio: 1; /* Default square aspect for loading */
-            background-color: var(--bg-card);
-        }
-
-        .image-card img {
+        #featured-carousel {
+            inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: clamp(12px, 2.5vw, 28px);
+            border: 0;
+            background: var(--page);
+            color: var(--ink);
         }
-
-        /* Hover Effect: Scale Image */
-        .image-card:hover img {
-            transform: scale(1.1);
+        #featured-carousel[open] {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            gap: 12px;
         }
-
-        /* Overlay & Download Button */
-        .overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.4);
+        #featured-carousel::backdrop { background: var(--page); }
+        html:has(#featured-carousel[open]) { overflow: hidden; }
+        .preview-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            backdrop-filter: blur(2px);
+            justify-content: space-between;
+            gap: 12px;
         }
-        
-        /* Show overlay on hover */
-        .image-card:hover .overlay {
-            opacity: 1;
-        }
-
-        .download-btn {
-            background: white;
-            color: black;
-            width: 50px;
-            height: 50px;
+        .preview-header h2 { font-size: .95rem; font-weight: 600; }
+        #preview-position { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .875rem; }
+        .preview-close {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: var(--panel);
+            color: var(--ink);
+            font-size: 1.5rem;
+        }
+
+        #imageGallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .image-card { position: relative; aspect-ratio: 1; }
+        .image-select {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            padding: 0;
+            border: 0;
+            border-radius: 9px;
+            background: var(--panel);
+        }
+        .image-select[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .image-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .download-btn {
+            position: absolute;
+            inset: 8px 8px auto auto;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #151713df;
+            color: white;
             text-decoration: none;
-            font-size: 1.2rem;
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
         }
-
-        .image-card:hover .download-btn {
-            transform: translateY(0);
-        }
-
-        .download-btn:hover {
-            background: var(--accent);
-            color: white;
-        }
-
-        /* --- Footer / Load More --- */
-        #loadMoreBtn {
-            background: var(--input-bg);
-            color: var(--text-main);
-            border: 2px solid var(--accent);
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            margin-bottom: 50px;
-            display: none; /* Hidden by default */
-        }
-        #loadMoreBtn:hover {
-            background: var(--accent);
-            color: white;
-        }
-
-        /* --- Mobile Adjustments --- */
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            .search-box { flex-direction: column; border-radius: 20px; }
-            #query { width: 100%; text-align: center; }
-            #searchBtn { width: 100%; padding: 12px; border-radius: 20px; }
-            .orientation-wrapper { gap: 10px; }
-            .orien-btn { padding: 8px 10px; min-width: 70px; }
-        }
-        
-        /* Toast Notification */
+        #loadMoreBtn { display: none; margin: 0 auto 36px; padding: 12px 20px; border-radius: 8px; }
         #toast {
             visibility: hidden;
-            min-width: 250px;
-            background-color: var(--accent);
-            color: #fff;
-            text-align: center;
-            border-radius: 50px;
-            padding: 16px;
             position: fixed;
-            z-index: 1;
+            z-index: 2;
+            bottom: 20px;
             left: 50%;
-            bottom: 30px;
             transform: translateX(-50%);
-            font-size: 17px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            width: max-content;
+            max-width: calc(100% - 32px);
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--on-accent);
         }
-        #toast.show {
-            visibility: visible;
-            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        #toast.show { visibility: visible; }
+        @media (max-width: 540px) {
+            header, .controls-container, #imageGallery { width: calc(100% - 28px); }
+            #imageGallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @keyframes fadein {
-            from {bottom: 0; opacity: 0;} 
-            to {bottom: 30px; opacity: 1;}
-        }
-        @keyframes fadeout {
-            from {bottom: 30px; opacity: 1;} 
-            to {bottom: 0; opacity: 0;}
-        }
-
     </style>
     <style>
 .liquid-drag {
@@ -381,11 +240,11 @@
 .liquid-drag__fallback img {
   position: absolute;
   left: 50%;
-  top: 59%;
-  width: min(71cqw, 88cqh);
-  height: 59%;
+  top: 50%;
+  width: 92%;
+  height: 96%;
+  transform: translate(-50%, -50%);
   object-fit: contain;
-  filter: drop-shadow(0 3cqh 2.5cqh #0004);
 }
 
 .liquid-drag__status {
@@ -446,15 +305,11 @@
 }
 
 
-#featured-carousel {
-  width: 90%;
-  max-width: 1000px;
-  margin: 0 auto 32px;
-}
 #featured-carousel .liquid-drag {
-  height: clamp(250px, 46vw, 500px);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 12px;
 }
 #featured-carousel [hidden] { display: none; }
 #featured-carousel :focus-visible {
@@ -466,10 +321,9 @@
 <body>
 
     <header>
-        <div style="width: 45px;"></div> <!-- Spacer for balance -->
         <h1>Image Gallery</h1>
-        <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
-            <i class="fa-solid fa-moon"></i>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle color theme">
+            ☾
         </button>
     </header>
 
@@ -477,28 +331,33 @@
     <div class="controls-container">
         <!-- Search -->
         <div class="search-box">
-            <input type="text" id="query" placeholder="Find inspiration..." autocomplete="off">
+            <input type="text" id="query" aria-label="Search images" placeholder="Search for photos" autocomplete="off">
             <button id="searchBtn" onclick="runSearch()">Search</button>
         </div>
 
         <!-- Orientation Filters -->
         <div class="orientation-wrapper">
-            <div class="orien-btn" id="btn-portrait" onclick="setOrientation('portrait')">
+            <button type="button" class="orien-btn" aria-pressed="false" id="btn-portrait" onclick="setOrientation('portrait')">
                 <div class="shape-preview shape-port"></div>
                 <span>Portrait</span>
-            </div>
-            <div class="orien-btn" id="btn-landscape" onclick="setOrientation('landscape')">
+            </button>
+            <button type="button" class="orien-btn" aria-pressed="false" id="btn-landscape" onclick="setOrientation('landscape')">
                 <div class="shape-preview shape-land"></div>
                 <span>Landscape</span>
-            </div>
-            <div class="orien-btn" id="btn-squarish" onclick="setOrientation('squarish')">
+            </button>
+            <button type="button" class="orien-btn" aria-pressed="false" id="btn-squarish" onclick="setOrientation('squarish')">
                 <div class="shape-preview shape-squ"></div>
                 <span>Square</span>
-            </div>
+            </button>
         </div>
     </div>
 
-    <div id="featured-carousel" hidden>
+    <dialog id="featured-carousel" aria-labelledby="preview-title">
+        <div class="preview-header">
+            <h2 id="preview-title">Image preview</h2>
+            <span id="preview-position" aria-hidden="true"></span>
+            <button type="button" class="preview-close" aria-label="Close preview" autofocus>×</button>
+        </div>
         <div class="liquid-drag" role="region" aria-label="Search result images" aria-roledescription="carousel" tabindex="0">
             <canvas class="liquid-drag__canvas" aria-hidden="true"></canvas>
             <div class="liquid-drag__fallback" aria-hidden="true">
@@ -512,10 +371,10 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </button>
         </div>
-    </div>
+    </dialog>
 
     <!-- Gallery Area -->
-    <div id="imageGallery"></div>
+    <div id="imageGallery" aria-label="Image search results"></div>
 
     <!-- Load More -->
     <button id="loadMoreBtn" onclick="loadMore()">Load More Images</button>
@@ -545,13 +404,13 @@
         // Check local storage or default to dark
         if (localStorage.getItem('theme') === 'light') {
             body.classList.add('light-mode');
-            themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            themeToggle.innerHTML = '☀';
         }
 
         themeToggle.addEventListener('click', () => {
             body.classList.toggle('light-mode');
             const isLight = body.classList.contains('light-mode');
-            themeToggle.innerHTML = isLight ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            themeToggle.innerHTML = isLight ? '☀' : '☾';
             localStorage.setItem('theme', isLight ? 'light' : 'dark');
         });
 
@@ -560,8 +419,11 @@
             currentOrientation = type;
             
             // UI Updates
-            document.querySelectorAll('.orien-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`btn-${type}`).classList.add('active');
+            document.querySelectorAll('.orien-btn').forEach(button => {
+                const active = button.id === `btn-${type}`;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', active);
+            });
         }
 
         // --- Search Logic ---
@@ -613,7 +475,8 @@
                 }
 
                 // Render Images
-                data.results.forEach(result => {
+                const firstSlide = gallery.querySelectorAll('.image-card').length;
+                data.results.forEach((result, index) => {
                     const card = document.createElement('div');
                     card.className = 'image-card';
                     
@@ -621,19 +484,32 @@
                     if(orientation === 'portrait') card.style.aspectRatio = '3/4';
                     if(orientation === 'landscape') card.style.aspectRatio = '16/9';
                     
-                    // Download Link
-                    const downloadLink = result.links.download_location 
-                        ? `${result.links.html}?force=true` // Unsplash requirement often prefers linking to html
-                        : result.urls.raw;
+                    const slideIndex = firstSlide + index;
+                    const description = result.alt_description || result.description || 'Unsplash image';
+                    const thumbnail = document.createElement('button');
+                    thumbnail.type = 'button';
+                    thumbnail.className = 'image-select';
+                    thumbnail.setAttribute('aria-label', `Show in preview: ${description}`);
+                    thumbnail.setAttribute('aria-controls', 'featured-carousel');
+                    thumbnail.setAttribute('aria-haspopup', 'dialog');
+                    const photo = document.createElement('img');
+                    photo.src = result.urls.small;
+                    photo.alt = '';
+                    photo.loading = 'lazy';
+                    thumbnail.appendChild(photo);
+                    thumbnail.addEventListener('click', () => {
+                        gallery.dispatchEvent(new CustomEvent('gallery-select', { detail: slideIndex }));
+                    });
 
-                    card.innerHTML = `
-                        <img src="${result.urls.small}" alt="${result.alt_description || 'Unsplash Image'}" loading="lazy">
-                        <div class="overlay">
-                            <a href="${result.urls.full}" target="_blank" class="download-btn" title="View Full Size">
-                                <i class="fa-solid fa-expand"></i>
-                            </a>
-                        </div>
-                    `;
+                    const fullSize = document.createElement('a');
+                    fullSize.href = result.urls.full;
+                    fullSize.target = '_blank';
+                    fullSize.rel = 'noopener';
+                    fullSize.className = 'download-btn';
+                    fullSize.setAttribute('aria-label', `Open full size: ${description}`);
+                    fullSize.title = 'Open full size';
+                    fullSize.textContent = '↗';
+                    card.append(thumbnail, fullSize);
                     gallery.appendChild(card);
                 });
 
@@ -718,7 +594,6 @@ vec3 layer(sampler2D tex, vec2 p, float split, vec3 base) {
 
 vec3 slide(vec2 p, float offset, vec3 bg, sampler2D title, sampler2D product, vec3 metrics, float split) {
   float scale = min(1.0, aspect / 1.9);
-  float unit = min(1.0, aspect * 0.8);
   vec2 light = (p - vec2(0.5 - offset * 0.2, 0.30)) * vec2(aspect, 1.0);
   vec3 color = bg + 0.094 * exp(-2.55 * dot(light, light));
 
@@ -728,13 +603,16 @@ vec3 slide(vec2 p, float offset, vec3 bg, sampler2D title, sampler2D product, ve
   vec2 q = t / max(0.001, textWidth) * vec2(1.0, metrics.y) + 0.5;
   color = layer(title, q, split / max(0.001, textWidth), color);
 
-  vec2 i = (p - vec2(0.5 - offset * 0.26, 0.59 + 0.02 * (1.0 - scale))) * vec2(aspect, 1.0);
+  vec2 i = (p - vec2(0.5 - offset * 0.26, 0.5)) * vec2(aspect, 1.0);
   if (rotateImages) {
     float a = offset * 0.52;
     i = mat2(cos(a), -0.74 * sin(a), 1.35 * sin(a), cos(a)) * i;
   }
-  float side = max(0.001, 1.094 * unit * sizes.y * metrics.z);
-  return layer(product, i / side + 0.5, split / side, color);
+  float photoAspect = max(0.001, metrics.z);
+  float photoHeight = min(0.96, 0.92 * aspect / photoAspect) * sizes.y;
+  vec2 photoSize = max(vec2(0.001), vec2(photoAspect, 1.0) * photoHeight);
+  // The texture has a transparent border around its central 98%.
+  return layer(product, i * 0.98 / photoSize + 0.5, split * 0.98 / photoSize.x, color);
 }
 
 void main() {
@@ -852,7 +730,7 @@ function createRenderer(canvas, items, refresh) {
       ctx.letterSpacing = '0px';
       ctx.fillText('™', width / 2 + 4, -h / 2 + 32);
     }
-    entry.metrics = [fullWidth / 200, buffer.width / buffer.height, items[index].imageScale ?? 1];
+    entry.metrics = [fullWidth / 200, buffer.width / buffer.height, entry.photoAspect];
     upload(entry.title);
   }
   function load(index) {
@@ -865,6 +743,7 @@ function createRenderer(canvas, items, refresh) {
       image,
       bg: [],
       metrics: [],
+      photoAspect: 1,
       ready: false
     };
     cache.set(index, entry);
@@ -872,19 +751,12 @@ function createRenderer(canvas, items, refresh) {
     image.crossOrigin = 'anonymous';
     image.decoding = 'async';
     image.onload = () => {
-      const side = Math.round(clamp(canvas.width * 1.25, 768, 1280));
-      buffer.width = buffer.height = side;
-      const scale = (0.8 * side) / Math.max(image.naturalWidth, image.naturalHeight * 1.5);
-      const w = image.naturalWidth * scale,
-        h = image.naturalHeight * scale;
-      ctx.shadowColor = 'rgba(0,0,0,0.28)';
-      ctx.shadowBlur = side * 0.045;
-      ctx.shadowOffsetY = side * 0.024;
-      ctx.drawImage(image, (side - w) / 2, (side - h) / 2, w, h);
-      ctx.shadowBlur = side * 0.012;
-      ctx.shadowOffsetY = side * 0.013;
-      ctx.shadowColor = 'rgba(0,0,0,0.18)';
-      ctx.drawImage(image, (side - w) / 2, (side - h) / 2, w, h);
+      const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+      buffer.width = Math.max(4, Math.round(image.naturalWidth * scale));
+      buffer.height = Math.max(4, Math.round(image.naturalHeight * scale));
+      ctx.drawImage(image, buffer.width * 0.01, buffer.height * 0.01, buffer.width * 0.98, buffer.height * 0.98);
+      entry.photoAspect = image.naturalWidth / image.naturalHeight;
+      entry.metrics[2] = entry.photoAspect;
       upload(entry.product);
       entry.ready = true;
       refresh();
@@ -993,8 +865,10 @@ function setIndex(index) {
   const item = slides[index];
   host.style.background = item.background;
   image.src = item.image;
-  image.style.transform = `translate(-50%, -50%) scale(${item.imageScale})`;
+  document.getElementById('preview-position').textContent = `${index + 1} / ${count}`;
   status.textContent = `${index + 1} of ${count}. ${item.alt}`;
+  document.querySelector('#imageGallery .image-select[aria-current]')?.removeAttribute('aria-current');
+  document.querySelectorAll('#imageGallery .image-select')[index]?.setAttribute('aria-current', 'true');
 }
 
 function setFallback(visible) {
@@ -1014,13 +888,56 @@ let pointerY = 0.5;
 let drag = null;
 let tween = null;
 function refresh() {
-  if (count && !frame) frame = requestAnimationFrame(tick);
+  if (carousel.open && count && !frame) frame = requestAnimationFrame(tick);
 }
 let renderer = null;
 let contextLost = false;
 let rendererInitialized = false;
+let previewTrigger = null;
 
-document.getElementById('imageGallery').addEventListener('gallery-results', event => {
+const resultGrid = document.getElementById('imageGallery');
+resultGrid.addEventListener('gallery-select', event => {
+  const index = event.detail;
+  if (index < 0 || index >= count) return;
+  const pointerId = drag?.id;
+  drag = null;
+  if (pointerId != null && host.hasPointerCapture(pointerId)) host.releasePointerCapture(pointerId);
+  host.style.cursor = count > 1 ? 'grab' : '';
+  tween = null;
+  selected = position = target = index;
+  velocity = 0;
+  pointerY = 0.5;
+  setIndex(index);
+  setFallback(true);
+  if (!carousel.open) {
+    previewTrigger = resultGrid.querySelectorAll('.image-select')[index];
+    carousel.showModal();
+  }
+  if (!rendererInitialized && !contextLost) {
+    renderer = createRenderer(canvas, slides, refresh);
+    rendererInitialized = true;
+  }
+  refresh();
+});
+
+function closePreview() {
+  carousel.close();
+  cancelAnimationFrame(frame);
+  frame = 0;
+  const pointerId = drag?.id;
+  drag = null;
+  if (pointerId != null && host.hasPointerCapture(pointerId)) host.releasePointerCapture(pointerId);
+  tween = null;
+  if (previewTrigger?.isConnected) previewTrigger.focus({ preventScroll: true });
+  previewTrigger = null;
+}
+carousel.querySelector('.preview-close').addEventListener('click', closePreview);
+carousel.addEventListener('cancel', event => {
+  event.preventDefault();
+  closePreview();
+});
+
+resultGrid.addEventListener('gallery-results', event => {
   const { results, append } = event.detail;
   if (!append) {
     cancelAnimationFrame(frame);
@@ -1042,22 +959,17 @@ document.getElementById('imageGallery').addEventListener('gallery-results', even
     title: '',
     image: result.urls.regular || result.urls.small,
     alt: result.alt_description || result.description || 'Unsplash image',
-    background: /^#[0-9a-f]{6}$/i.test(result.color) ? result.color : '#d4d7e5',
-    imageScale: 1
+    background: /^#[0-9a-f]{6}$/i.test(result.color) ? result.color : '#d4d7e5'
   }));
   slides.push(...nextSlides);
   count = slides.length;
-  carousel.hidden = count === 0;
+  if (!count && carousel.open) closePreview();
   host.tabIndex = count > 1 ? 0 : -1;
   host.style.cursor = count > 1 ? 'grab' : '';
   host.querySelectorAll('.liquid-drag__arrow').forEach(button => {
     button.hidden = count < 2;
   });
   if (!count) return;
-  if (!rendererInitialized && !contextLost) {
-    renderer = createRenderer(canvas, slides, refresh);
-    rendererInitialized = true;
-  }
   setIndex(selected);
   refresh();
 });
@@ -1209,7 +1121,7 @@ refresh();
 
 host.querySelector('.liquid-drag__prev').addEventListener('click', () => go(-1));
 host.querySelector('.liquid-drag__next').addEventListener('click', () => go(1));
-host.addEventListener('keydown', event => {
+carousel.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
